@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>EksplanaEdu — Media Pembelajaran Interaktif Teks Eksplanasi</title>
+<style>
+  :root {
+    --primary: #4F46E5;
+    --primary-dark: #3730A3;
+    --primary-light: #EEF2FF;
+    --secondary: #0EA5E9;
+    --secondary-light: #E0F2FE;
+    --accent: #F59E0B;
+    --accent-light: #FEF3C7;
+    --success: #10B981;
+    --success-light: #D1FAE5;
+    --danger: #EF4444;
+    --danger-light: #FEE2E2;
+    --purple: #8B5CF6;
+    --purple-light: #EDE9FE;
+    --pink: #EC4899;
+    --bg: #F4F7FB;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 20px 40px -10px rgba(79, 70, 229, 0.18);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+    --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Decorative background blobs */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+  body::before {
+    width: 420px;
+    height: 420px;
+    background: #C7D2FE;
+    top: -120px;
+    left: -100px;
+  }
+  body::after {
+    width: 380px;
+    height: 380px;
+    background: #BAE6FD;
+    bottom: -100px;
+    right: -80px;
+  }
+
+  /* App Shell */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+  .brand-text h1 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .brand-text span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    display: block;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-pill {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  @media (min-width: 640px) {
+    .progress-pill { display: flex; }
+  }
+  .progress-bar-mini {
+    width: 64px;
+    height: 6px;
+    background: rgba(79, 70, 229, 0.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar-mini-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 999px;
+    transition: width 0.45s ease;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+  }
+  .icon-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Main Container */
+  .container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* Page Sections */
+  .page {
+    display: none;
+    animation: fadeSlideUp 0.4s ease forwards;
+  }
+  .page.active {
+    display: block;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 14px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #6366F1);
+    color: #fff;
+    box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.45);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(79, 70, 229, 0.55);
+  }
+  .btn-secondary {
+    background: #fff;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+  }
+  .btn-success {
+    background: linear-gradient(135deg, var(--success), #059669);
+    color: #fff;
+    box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.4);
+  }
+  .btn-accent {
+    background: linear-gradient(135deg, var(--accent), #D97706);
+    color: #fff;
+    box-shadow: 0 8px 18px -4px rgba(245, 158, 11, 0.4);
+  }
+  .btn-sm {
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  /* Page Header / Back Nav */
+  .page-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .page-title-group h2 {
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .page-title-group p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-top: 2px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: var(--shadow-md);
+    padding: 22px;
+  }
+
+  /* Landing Page */
+  .hero-card {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFF 60%, #EEF2FF 100%);
+    border-radius: var(--radius-lg);
+    padding: clamp(26px, 5vw, 48px);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(199, 210, 254, 0.7);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+  @media (min-width: 820px) {
+    .hero-card {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #0F172A;
+    margin-bottom: 14px;
+  }
+  .hero-title span {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-desc {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    margin-bottom: 24px;
+    max-width: 520px;
+  }
+  .hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .hero-chip {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .hero-illustration {
+    width: 100%;
+    max-width: 340px;
+    animation: floatY 4.5s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Menu Grid */
+  .menu-banner {
+    background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%);
+    color: #fff;
+    border-radius: var(--radius-md);
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+  .menu-banner h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  .menu-banner p {
+    font-size: 0.9rem;
+    opacity: 0.92;
+  }
+  .overall-progress-box {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    padding: 12px 16px;
+    border-radius: 14px;
+    min-width: 210px;
+  }
+  .overall-progress-box .label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .overall-progress-track {
+    height: 8px;
+    background: rgba(255,255,255,0.28);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .overall-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #FDE047;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .menu-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+  }
+  .menu-card:active { transform: scale(0.98); }
+  .menu-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.55rem;
+  }
+  .menu-card h3 {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .menu-card p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .menu-status {
+    margin-top: auto;
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-muted);
+  }
+  .menu-status.done { color: var(--success); }
+
+  /* Tabs & Step Nav inside Materi */
+  .materi-progress-steps {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+  }
+  .materi-progress-steps::-webkit-scrollbar { display: none; }
+  .step-pill {
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .step-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+  .step-pill.visited:not(.active) {
+    background: var(--success-light);
+    color: #047857;
+    border-color: #6EE7B7;
+  }
+
+  .materi-slide { display: none; animation: fadeSlideUp 0.35s ease; }
+  .materi-slide.active { display: block; }
+
+  .callout {
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 14px 0;
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    font-size: 0.94rem;
+  }
+  .callout.amber { border-left-color: var(--accent); background: var(--accent-light); }
+  .callout.green { border-left-color: var(--success); background: var(--success-light); }
+  .callout.sky { border-left-color: var(--secondary); background: var(--secondary-light); }
+
+  /* Info Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* Flip Cards */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .flip-card {
+    background: transparent;
+    height: 155px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--border);
+  }
+  .flip-front {
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+  }
+  .flip-front .emoji { font-size: 2rem; margin-bottom: 6px; }
+  .flip-front h4 { font-size: 1rem; font-weight: 800; color: var(--primary-dark); }
+  .flip-front small { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+  .flip-back {
+    background: linear-gradient(145deg, var(--primary), #6366F1);
+    color: #fff;
+    transform: rotateY(180deg);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  /* Accordion */
+  .accordion-item {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .accordion-header {
+    width: 100%;
+    background: #fff;
+    border: none;
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .accordion-header:hover { background: #F8FAFC; }
+  .accordion-header .arrow { transition: transform 0.3s ease; font-size: 0.9rem; color: var(--primary); }
+  .accordion-item.open .accordion-header .arrow { transform: rotate(180deg); }
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 18px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background: #F8FAFC;
+  }
+  .accordion-item.open .accordion-body {
+    max-height: 360px;
+    padding: 14px 18px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Structure Highlight Tabs */
+  .tab-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .text-sample-box {
+    background: #F8FAFC;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+  .sample-part {
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: var(--transition);
+    border: 1.5px solid transparent;
+  }
+  .sample-part.highlight-pu { background: #E0F2FE; border-color: #38BDF8; }
+  .sample-part.highlight-dp { background: #FEF3C7; border-color: #FBBF24; }
+  .sample-part.highlight-in { background: #D1FAE5; border-color: #34D399; }
+  .sample-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+  }
+
+  /* Timeline steps */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .timeline-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .timeline-num {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+  }
+
+  .materi-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Concept Map */
+  .concept-map-wrap {
+    overflow-x: auto;
+    padding: 10px 4px;
+  }
+  .cmap-node {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cmap-node:hover {
+    transform: translateY(-2px);
+  }
+  .cmap-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    min-width: 280px;
+  }
+  .cmap-root {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 16px;
+    font-weight: 900;
+    font-size: 1.15rem;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+  .cmap-branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+  .cmap-box {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .cmap-box:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+  }
+  .cmap-box h4 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cmap-box ul {
+    padding-left: 18px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Activities */
+  .act-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .act-panel { display: none; animation: fadeSlideUp 0.35s ease; }
+  .act-panel.active { display: block; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  @media (min-width: 640px) {
+    .match-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .match-item {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 8px;
+    user-select: none;
+  }
+  .match-item:hover { border-color: var(--primary); background: var(--primary-light); }
+  .match-item.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .match-item.matched { border-color: var(--success); background: var(--success-light); color: #065F46; cursor: default; }
+  .match-item.wrong { border-color: var(--danger); background: var(--danger-light); animation: shake 0.35s ease; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* Order activity */
+  .order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .order-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .order-controls {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .order-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    cursor: pointer;
+    font-weight: 800;
+    transition: var(--transition);
+  }
+  .order-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* True/False */
+  .tf-card {
+    background: #F8FAFC;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .tf-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .tf-feedback {
+    margin-top: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 10px;
+    display: none;
+  }
+  .tf-feedback.show { display: block; }
+  .tf-feedback.ok { background: var(--success-light); color: #065F46; }
+  .tf-feedback.no { background: var(--danger-light); color: #991B1B; }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .quiz-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    width: 10%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+  .quiz-question {
+    font-size: clamp(1.02rem, 2.5vw, 1.2rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    transform: translateX(4px);
+  }
+  .quiz-opt .opt-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #F1F5F9;
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .quiz-opt.correct {
+    border-color: var(--success);
+    background: var(--success-light);
+    color: #065F46;
+  }
+  .quiz-opt.correct .opt-letter { background: var(--success); color: #fff; }
+  .quiz-opt.wrong {
+    border-color: var(--danger);
+    background: var(--danger-light);
+    color: #991B1B;
+    animation: shake 0.35s ease;
+  }
+  .quiz-opt.wrong .opt-letter { background: var(--danger); color: #fff; }
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; animation: fadeSlideUp 0.25s ease; }
+  .quiz-feedback.ok { background: var(--success-light); border: 1px solid #6EE7B7; color: #065F46; }
+  .quiz-feedback.no { background: var(--danger-light); border: 1px solid #FCA5A5; color: #991B1B; }
+
+  /* Result Card */
+  .result-hero {
+    text-align: center;
+    padding: 26px 16px;
+    background: linear-gradient(145deg, #EEF2FF, #E0F2FE);
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+  }
+  .score-ring {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) 0deg, #E2E8F0 0deg);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .score-ring-inner {
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-inner .val {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    line-height: 1;
+  }
+  .score-ring-inner .lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .stat-box .num { font-size: 1.4rem; font-weight: 900; }
+  .stat-box .lbl { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
+
+  .review-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #fff;
+    font-size: 0.88rem;
+  }
+  .review-item.ok { border-left: 5px solid var(--success); }
+  .review-item.no { border-left: 5px solid var(--danger); }
+
+  /* Audio Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    width: 100%;
+    max-width: 390px;
+    padding: 22px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeSlideUp 0.25s ease;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #CBD5E1;
+    transition: .3s;
+    border-radius: 34px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  input:checked + .slider { background-color: var(--primary); }
+  input:checked + .slider:before { transform: translateX(22px); }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  /* Input field */
+  .text-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    font-size: 0.96rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .text-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #0F172A;
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    z-index: 300;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 250;
+  }
+
+  /* Print Styles for PDF Export */
+  @media print {
+    body { background: #fff !important; }
+    body::before, body::after, .app-header, .no-print, #confettiCanvas, .modal-backdrop { display: none !important; }
+    .container { max-width: 100%; padding: 0; }
+    .page { display: none !important; }
+    #page-result { display: block !important; }
+    .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="brand" onclick="goPage('menu')" title="Kembali ke Menu Utama">
+    <div class="brand-logo">📘</div>
+    <div class="brand-text">
+      <h1>EksplanaEdu</h1>
+      <span>Bahasa Indonesia • SMA</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="progress-pill">
+      <span id="headerProgressText">0% Selesai</span>
+      <div class="progress-bar-mini">
+        <div class="progress-bar-mini-fill" id="headerProgressFill"></div>
+      </div>
+    </div>
+    <button class="icon-btn" id="bgmQuickBtn" onclick="toggleBgmQuick()" title="Musik Latar (BGM)">🎵</button>
+    <button class="icon-btn" onclick="openAudioModal()" title="Pengaturan Audio">⚙️</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- PAGE 1: LANDING PAGE -->
+  <section id="page-landing" class="page active">
+    <div class="hero-card">
+      <div>
+        <div class="hero-badge">✨ Media Pembelajaran Digital Interaktif SMA</div>
+        <h1 class="hero-title">Memahami <span>Teks Eksplanasi</span> Secara Seru &amp; Interaktif</h1>
+        <p class="hero-desc">
+          Pelajari proses terjadinya fenomena alam, sosial, budaya, dan ilmu pengetahuan melalui materi bertahap, peta konsep, kartu balik interaktif, latihan aktif, dan kuis evaluasi otomatis!
+        </p>
+        <div class="hero-features">
+          <span class="hero-chip">📚 6 Topik Terstruktur</span>
+          <span class="hero-chip">🎮 3 Aktivitas Interaktif</span>
+          <span class="hero-chip">📝 10 Soal Evaluasi</span>
+          <span class="hero-chip">🎵 Audio &amp; SFX</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <button class="btn btn-primary" onclick="startLearning()">🚀 Mulai Belajar</button>
+          <button class="btn btn-secondary" onclick="openAudioModal()">🎧 Pengaturan Audio</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- Custom SVG Illustration -->
+        <svg class="hero-illustration" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="180" cy="160" r="128" fill="#EEF2FF"/>
+          <circle cx="180" cy="160" r="102" fill="#E0F2FE"/>
+          <!-- Cloud & Rain (Fenomena Alam) -->
+          <rect x="64" y="64" width="96" height="58" rx="18" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3"/>
+          <path d="M90 100C84 100 80 96 80 90C80 85 84 81 89 80C91 74 97 70 104 70C112 70 118 75 120 82C125 83 128 87 128 91C128 96 124 100 119 100H90Z" fill="#38BDF8"/>
+          <line x1="94" y1="106" x2="90" y2="114" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
+          <line x1="106" y1="106" x2="102" y2="114" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
+          <line x1="118" y1="106" x2="114" y2="114" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
+          <!-- Center Document Card -->
+          <rect x="115" y="100" width="130" height="156" rx="18" fill="#FFFFFF" stroke="#4F46E5" stroke-width="4"/>
+          <rect x="135" y="122" width="60" height="12" rx="6" fill="#4F46E5"/>
+          <rect x="135" y="144" width="90" height="8" rx="4" fill="#C7D2FE"/>
+          <rect x="135" y="160" width="84" height="8" rx="4" fill="#C7D2FE"/>
+          <rect x="135" y="176" width="70" height="8" rx="4" fill="#C7D2FE"/>
+          <rect x="135" y="200" width="90" height="34" rx="10" fill="#FEF3C7"/>
+          <circle cx="154" cy="217" r="9" fill="#F59E0B"/>
+          <rect x="170" y="211" width="44" height="5" rx="2.5" fill="#D97706"/>
+          <rect x="170" y="220" width="32" height="5" rx="2.5" fill="#F59E0B"/>
+          <!-- Floating Badge Right -->
+          <rect x="220" y="150" width="88" height="44" rx="14" fill="#10B981"/>
+          <text x="264" y="177" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800">SEBAB → AKIBAT</text>
+          <!-- Floating Star -->
+          <circle cx="92" cy="218" r="24" fill="#8B5CF6"/>
+          <text x="92" y="226" text-anchor="middle" fill="#FFFFFF" font-size="22">💡</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: MENU UTAMA -->
+  <section id="page-menu" class="page">
+    <div class="menu-banner">
+      <div>
+        <h2>🎯 Menu Utama Pembelajaran</h2>
+        <p>Pilih menu di bawah ini secara berurutan atau sesuai kebutuhan belajarmu.</p>
+      </div>
+      <div class="overall-progress-box">
+        <div class="label">
+          <span>Progres Belajarmu</span>
+          <span id="menuProgressPct">0%</span>
+        </div>
+        <div class="overall-progress-track">
+          <div class="overall-progress-fill" id="menuProgressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card" onclick="goPage('petunjuk')">
+        <div class="menu-icon" style="background:#E0F2FE;color:#0284C7;">🧭</div>
+        <h3>Petunjuk Penggunaan</h3>
+        <p>Panduan singkat cara memanfaatkan fitur, navigasi, audio, dan kuis.</p>
+        <div class="menu-status" id="status-petunjuk">● Belum dibuka</div>
+      </div>
+      <div class="menu-card" onclick="goPage('tujuan')">
+        <div class="menu-icon" style="background:#FEF3C7;color:#D97706;">🎯</div>
+        <h3>Tujuan Pembelajaran</h3>
+        <p>Target kompetensi yang akan kamu kuasai setelah mempelajari materi ini.</p>
+        <div class="menu-status" id="status-tujuan">● Belum dibuka</div>
+      </div>
+      <div class="menu-card" onclick="goPage('peta')">
+        <div class="menu-icon" style="background:#EDE9FE;color:#7C3AED;">🗺️</div>
+        <h3>Peta Konsep</h3>
+        <p>Alur visual yang menghubungkan seluruh konsep penting teks eksplanasi.</p>
+        <div class="menu-status" id="status-peta">● Belum dibuka</div>
+      </div>
+      <div class="menu-card" onclick="goPage('materi')">
+        <div class="menu-icon" style="background:#EEF2FF;color:#4F46E5;">📖</div>
+        <h3>Materi Pembelajaran</h3>
+        <p>6 bagian materi interaktif lengkap dengan flip card, tab, &amp; contoh teks.</p>
+        <div class="menu-status" id="status-materi">● Belum selesai</div>
+      </div>
+      <div class="menu-card" onclick="goPage('aktivitas')">
+        <div class="menu-icon" style="background:#D1FAE5;color:#059669;">🎮</div>
+        <h3>Aktivitas Interaktif</h3>
+        <p>Latihan mencocokkan, mengurutkan langkah, dan kuis benar/salah.</p>
+        <div class="menu-status" id="status-aktivitas">● Belum dikerjakan</div>
+      </div>
+      <div class="menu-card" onclick="goPage('kuis')">
+        <div class="menu-icon" style="background:#FCE7F3;color:#DB2777;">🏆</div>
+        <h3>Kuis / Evaluasi</h3>
+        <p>10 soal pilihan ganda otomatis dengan pembahasan &amp; cetak PDF.</p>
+        <div class="menu-status" id="status-kuis">● Belum dikerjakan</div>
+      </div>
+      <div class="menu-card" onclick="goPage('profil')">
+        <div class="menu-icon" style="background:#F1F5F9;color:#475569;">👤</div>
+        <h3>Profil Pengembang</h3>
+        <p>Informasi mengenai pengembang media pembelajaran digital ini.</p>
+        <div class="menu-status" id="status-profil">● Info</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: PETUNJUK PENGGUNAAN -->
+  <section id="page-petunjuk" class="page">
+    <div class="page-topbar">
+      <div class="page-title-group">
+        <h2>🧭 Petunjuk Penggunaan</h2>
+        <p>Ikuti langkah-langkah berikut agar pengalaman belajarmu maksimal.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="goPage('menu')">← Menu Utama</button>
+    </div>
+    <div class="card">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-num">1</div>
+          <div>
+            <strong>Atur Audio Sesuai Kenyamanan</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Gunakan tombol <strong>🎵</strong> di pojok kanan atas untuk menyalakan/mematikan musik latar, atau tombol <strong>⚙️</strong> untuk mengatur volume dan efek suara (SFX).</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-num">2</div>
+          <div>
+            <strong>Pahami Tujuan &amp; Peta Konsep</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Mulailah dari menu Tujuan Pembelajaran dan Peta Konsep untuk melihat gambaran besar materi Teks Eksplanasi.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-num">3</div>
+          <div>
+            <strong>Pelajari Materi Secara Bertahap</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Baca keenam bagian materi. Klik kartu balik (flip card), accordion, dan tab sorot struktur agar pemahamanmu lebih dalam.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-num">4</div>
+          <div>
+            <strong>Uji Pemahaman di Aktivitas &amp; Kuis</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Selesaikan 3 aktivitas interaktif, lalu kerjakan 10 soal kuis pilihan ganda untuk mendapatkan skor akhir, pembahasan, dan laporan PDF.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px; text-align:right;">
+        <button class="btn btn-primary" onclick="goPage('tujuan')">Lanjut ke Tujuan Pembelajaran →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: TUJUAN PEMBELAJARAN -->
+  <section id="page-tujuan" class="page">
+    <div class="page-topbar">
+      <div class="page-title-group">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Capaian yang diharapkan setelah mempelajari modul Teks Eksplanasi.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="goPage('menu')">← Menu Utama</button>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--primary-dark);">1. Memahami Konsep &amp; Tujuan</h3>
+        <p style="font-size:0.92rem;color:var(--text-muted);">Peserta didik mampu menjelaskan definisi serta tujuan teks eksplanasi dalam menguraikan proses terjadinya suatu fenomena.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--secondary);">2. Mengidentifikasi Ciri-Ciri</h3>
+        <p style="font-size:0.92rem;color:var(--text-muted);">Peserta didik mampu membedakan 6 ciri teks eksplanasi: faktual, informatif, objektif, ilmiah, kausalitas, dan sistematis.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--accent);">3. Menganalisis Struktur &amp; Kebahasaan</h3>
+        <p style="font-size:0.92rem;color:var(--text-muted);">Peserta didik mampu menelaah pernyataan umum, deretan penjelas, dan interpretasi beserta kaidah kebahasaannya pada contoh teks.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--success);">4. Menyusun Teks Eksplanasi</h3>
+        <p style="font-size:0.92rem;color:var(--text-muted);">Peserta didik mampu mengurutkan dan menerapkan 6 langkah menyusun teks eksplanasi secara sistematis.</p>
+      </div>
+    </div>
+    <div style="margin-top:20px; text-align:right;">
+      <button class="btn btn-primary" onclick="goPage('peta')">Lihat Peta Konsep →</button>
+    </div>
+  </section>
+
+  <!-- PAGE 5: PETA KONSEP -->
+  <section id="page-peta" class="page">
+    <div class="page-topbar">
+      <div class="page-title-group">
+        <h2>🗺️ Peta Konsep</h2>
+        <p>Klik salah satu kotak untuk langsung menuju bagian materi terkait.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="goPage('menu')">← Menu Utama</button>
+    </div>
+    <div class="card concept-map-wrap">
+      <div class="cmap-tree">
+        <div class="cmap-root">📘 TEKS EKSPLANASI</div>
+        <div class="cmap-branches">
+          <div class="cmap-box" onclick="jumpToMateri(0)">
+            <h4 style="color:#4F46E5;">💡 Definisi &amp; Tujuan</h4>
+            <ul>
+              <li>Proses terjadinya fenomena</li>
+              <li>Alam, sosial, budaya, IPTEK</li>
+              <li>Sebab-akibat &amp; fakta</li>
+            </ul>
+          </div>
+          <div class="cmap-box" onclick="jumpToMateri(1)">
+            <h4 style="color:#0284C7;">✨ 6 Ciri-Ciri</h4>
+            <ul>
+              <li>Faktual &amp; Informatif</li>
+              <li>Objektif &amp; Ilmiah</li>
+              <li>Kausalitas &amp; Sistematis</li>
+            </ul>
+          </div>
+          <div class="cmap-box" onclick="jumpToMateri(2)">
+            <h4 style="color:#D97706;">🏗️ Struktur Teks</h4>
+            <ul>
+              <li>Pernyataan Umum</li>
+              <li>Deretan Penjelas</li>
+              <li>Interpretasi</li>
+            </ul>
+          </div>
+          <div class="cmap-box" onclick="jumpToMateri(3)">
+            <h4 style="color:#7C3AED;">✍️ Kaidah Kebahasaan</h4>
+            <ul>
+              <li>Partisipan nonmanusia</li>
+              <li>Istilah ilmiah &amp; kalimat pasif</li>
+              <li>Konjungsi kausalitas &amp; kronologis</li>
+            </ul>
+          </div>
+          <div class="cmap-box" onclick="jumpToMateri(4)">
+            <h4 style="color:#059669;">🪜 6 Langkah Menyusun</h4>
+            <ul>
+              <li>Topik &amp; pengumpulan info</li>
+              <li>Penyebab, kerangka, pengembangan</li>
+              <li>Memeriksa &amp; memperbaiki</li>
+            </ul>
+          </div>
+          <div class="cmap-box" onclick="jumpToMateri(5)">
+            <h4 style="color:#DB2777;">📰 Contoh Analisis</h4>
+            <ul>
+              <li>Teks: Masalah Kemiskinan</li>
+              <li>Bedah tiap paragraf sesuai struktur</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:20px; text-align:right;">
+      <button class="btn btn-primary" onclick="goPage('materi')">Mulai Baca Materi →</button>
+    </div>
+  </section>
+
+  <!-- PAGE 6: MATERI PEMBELAJARAN -->
+  <section id="page-materi" class="page">
+    <div class="page-topbar">
+      <div class="page-title-group">
+        <h2>📖 Materi Pembelajaran</h2>
+        <p>Teks Eksplanasi • Bahasa Indonesia SMA</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="goPage('menu')">← Menu Utama</button>
+    </div>
+
+    <div class="materi-progress-steps" id="materiStepNav">
+      <button class="step-pill active" onclick="showMateriSlide(0)">1. Definisi &amp; Tujuan</button>
+      <button class="step-pill" onclick="showMateriSlide(1)">2. Ciri-Ciri</button>
+      <button class="step-pill" onclick="showMateriSlide(2)">3. Struktur</button>
+      <button class="step-pill" onclick="showMateriSlide(3)">4. Kebahasaan</button>
+      <button class="step-pill" onclick="showMateriSlide(4)">5. Langkah Menyusun</button>
+      <button class="step-pill" onclick="showMateriSlide(5)">6. Contoh Teks</button>
+    </div>
+
+    <div class="card">
+      <!-- Slide 0: Definisi & Tujuan -->
+      <div class="materi-slide active" id="mslide-0">
+        <h3>1. Definisi &amp; Tujuan Teks Eksplanasi</h3>
+        <div class="callout">
+          <strong>Definisi:</strong> Teks eksplanasi adalah teks yang berisi uraian mengenai <strong>proses terjadinya suatu fenomena atau peristiwa</strong>. Pembahasannya mencakup bagaimana suatu kejadian berlangsung serta faktor-faktor yang memengaruhinya.
+        </div>
+        <p style="font-size:0.94rem;color:var(--text-muted);margin-bottom:14px;">
+          Fenomena yang dibahas dapat berkaitan dengan <strong>alam, sosial, budaya, maupun ilmu pengetahuan</strong>. Contohnya dalam kehidupan sehari-hari: mengapa hujan terjadi, bagaimana banjir melanda kota, atau mengapa kemiskinan dapat muncul di masyarakat.
+        </p>
+        <h4 style="margin-bottom:10px;">🎯 4 Tujuan Teks Eksplanasi</h4>
+        <div class="grid-2">
+          <div class="callout sky" style="margin:0;">
+            <strong>1. Menjelaskan Proses</strong><br>Memberikan penjelasan mengenai proses berlangsungnya suatu fenomena atau peristiwa.
+          </div>
+          <div class="callout amber" style="margin:0;">
+            <strong>2. Mengidentifikasi Faktor</strong><br>Mengidentifikasi faktor-faktor yang melatarbelakangi terjadinya suatu kejadian.
+          </div>
+          <div class="callout green" style="margin:0;">
+            <strong>3. Memperjelas Sebab-Akibat</strong><br>Memperjelas hubungan sebab-akibat yang terdapat dalam suatu fenomena.
+          </div>
+          <div class="callout" style="margin:0;">
+            <strong>4. Menambah Wawasan</strong><br>Menambah wawasan pembaca melalui penyampaian informasi yang berdasarkan fakta.
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 1: Ciri-Ciri (Flip Cards) -->
+      <div class="materi-slide" id="mslide-1">
+        <h3>2. Ciri-Ciri Teks Eksplanasi</h3>
+        <p style="font-size:0.92rem;color:var(--text-muted);">Klik setiap kartu di bawah ini untuk membalik dan melihat penjelasannya! ✨</p>
+        <div class="flip-grid">
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front"><div class="emoji">📊</div><h4>Bersifat Faktual</h4><small>Ketuk untuk balik</small></div>
+              <div class="flip-back">Menyajikan informasi berdasarkan kenyataan yang dapat dibuktikan kebenarannya.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front"><div class="emoji">💡</div><h4>Bersifat Informatif</h4><small>Ketuk untuk balik</small></div>
+              <div class="flip-back">Memberikan pengetahuan kepada pembaca mengenai fenomena yang dibahas.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front"><div class="emoji">⚖️</div><h4>Bersifat Objektif</h4><small>Ketuk untuk balik</small></div>
+              <div class="flip-back">Menyampaikan penjelasan berdasarkan fakta tanpa mengutamakan pendapat pribadi penulis.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front"><div class="emoji">🔬</div><h4>Bersifat Ilmiah</h4><small>Ketuk untuk balik</small></div>
+              <div class="flip-back">Memuat penjelasan yang berkaitan dengan konsep atau pengetahuan keilmuan.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front"><div class="emoji">🔗</div><h4>Bersifat Kausalitas</h4><small>Ketuk untuk balik</small></div>
+              <div class="flip-back">Menunjukkan keterkaitan antara faktor penyebab dan akibat suatu peristiwa.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front"><div class="emoji">🔢</div><h4>Bersifat Sistematis</h4><small>Ketuk untuk balik</small></div>
+              <div class="flip-back">Menyajikan penjelasan berdasarkan urutan proses terjadinya fenomena.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Struktur -->
+      <div class="materi-slide" id="mslide-2">
+        <h3>3. Struktur Teks Eksplanasi</h3>
+        <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:14px;">Teks eksplanasi disusun oleh <strong>3 bagian utama</strong> secara berurutan:</p>
+        <div class="grid-3">
+          <div class="callout sky" style="margin:0;">
+            <div style="font-size:1.5rem;margin-bottom:6px;">1️⃣</div>
+            <strong>Pernyataan Umum</strong>
+            <p style="font-size:0.88rem;margin-top:6px;">Bagian awal yang memperkenalkan fenomena dengan memberikan gambaran mengenai pengertian atau kondisi umum dari peristiwa yang dibahas.</p>
+          </div>
+          <div class="callout amber" style="margin:0;">
+            <div style="font-size:1.5rem;margin-bottom:6px;">2️⃣</div>
+            <strong>Deretan Penjelas</strong>
+            <p style="font-size:0.88rem;margin-top:6px;">Bagian yang menguraikan tahapan terjadinya fenomena, mulai dari faktor penyebab hingga akibat yang ditimbulkan secara berurutan.</p>
+          </div>
+          <div class="callout green" style="margin:0;">
+            <div style="font-size:1.5rem;margin-bottom:6px;">3️⃣</div>
+            <strong>Interpretasi</strong>
+            <p style="font-size:0.88rem;margin-top:6px;">Bagian akhir yang memuat simpulan atau ulasan mengenai keseluruhan fenomena yang telah dijelaskan.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Kaidah Kebahasaan (Accordion) -->
+      <div class="materi-slide" id="mslide-3">
+        <h3>4. Kaidah Kebahasaan Teks Eksplanasi</h3>
+        <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:12px;">Klik setiap poin di bawah ini untuk melihat penjelasan dan contohnya:</p>
+        <div class="accordion-item open">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>1. Fokus pada Partisipan Nonmanusia</span><span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">Menggunakan objek atau fenomena sebagai pusat pembahasan, seperti <em>banjir, gempa bumi, hujan,</em> dan <em>tanah longsor</em>.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>2. Istilah Ilmiah</span><span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">Menggunakan kosakata khusus yang berkaitan dengan fenomena yang dibahas, seperti <em>evaporasi, infiltrasi,</em> dan <em>sedimentasi</em>.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>3. Kata Kerja Material dan Relasional</span><span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">Menggunakan kata kerja yang menunjukkan proses atau tindakan (contoh: <em>mengalir</em> dan <em>meluap</em>), serta kata kerja yang menunjukkan hubungan atau keadaan (contoh: <em>merupakan</em> dan <em>memiliki</em>).</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>4. Konjungsi Kausalitas</span><span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">Menggunakan kata penghubung yang menyatakan hubungan sebab-akibat, seperti <em>karena, sebab, sehingga,</em> dan <em>akibatnya</em>.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>5. Konjungsi Kronologis</span><span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">Menggunakan kata penghubung yang menunjukkan urutan kejadian, seperti <em>kemudian, selanjutnya, setelah itu,</em> dan <em>akhirnya</em>.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>6. Kalimat Pasif</span><span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">Menggunakan kalimat yang subjeknya dikenai tindakan. Contoh: <em>“Wilayah permukiman terdampak banjir akibat tingginya curah hujan.”</em></div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Langkah Menyusun -->
+      <div class="materi-slide" id="mslide-4">
+        <h3>5. Langkah-Langkah Menyusun Teks Eksplanasi</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-num">1</div>
+            <div><strong>Menentukan Topik atau Fenomena</strong><br><span style="font-size:0.88rem;color:var(--text-muted);">Memilih fenomena yang akan dibahas, baik fenomena alam, sosial, budaya, maupun ilmu pengetahuan.</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">2</div>
+            <div><strong>Mengumpulkan Informasi</strong><br><span style="font-size:0.88rem;color:var(--text-muted);">Mencari informasi dan fakta dari sumber yang dapat dipercaya untuk memahami fenomena yang dipilih.</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">3</div>
+            <div><strong>Mengidentifikasi Penyebab dan Proses Terjadinya Fenomena</strong><br><span style="font-size:0.88rem;color:var(--text-muted);">Menentukan faktor-faktor yang menyebabkan fenomena serta memahami bagaimana proses terjadinya.</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">4</div>
+            <div><strong>Menyusun Kerangka Teks</strong><br><span style="font-size:0.88rem;color:var(--text-muted);">Mengatur informasi berdasarkan struktur teks eksplanasi, yaitu pernyataan umum, deretan penjelas, dan interpretasi.</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">5</div>
+            <div><strong>Mengembangkan Kerangka Menjadi Teks</strong><br><span style="font-size:0.88rem;color:var(--text-muted);">Menguraikan setiap bagian kerangka menjadi paragraf yang saling berkaitan dengan menggunakan kaidah kebahasaan teks eksplanasi.</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">6</div>
+            <div><strong>Memeriksa dan Memperbaiki Teks</strong><br><span style="font-size:0.88rem;color:var(--text-muted);">Membaca kembali teks untuk memastikan ketepatan informasi, keterpaduan antarkalimat, penggunaan bahasa, serta kesesuaian dengan struktur teks eksplanasi.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Contoh Teks -->
+      <div class="materi-slide" id="mslide-5">
+        <h3>6. Contoh Teks Eksplanasi: Masalah Kemiskinan</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;">Gunakan tombol filter di bawah untuk menyorot setiap bagian struktur teks:</p>
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="highlightSample('all', this)">Tampilkan Semua</button>
+          <button class="tab-btn" onclick="highlightSample('pu', this)">Pernyataan Umum</button>
+          <button class="tab-btn" onclick="highlightSample('dp', this)">Deretan Penjelas</button>
+          <button class="tab-btn" onclick="highlightSample('in', this)">Interpretasi</button>
+        </div>
+        <div class="text-sample-box">
+          <div class="sample-part highlight-pu" id="sp-pu">
+            <span class="sample-badge" style="background:#0284C7;color:#fff;">Pernyataan Umum</span>
+            <p>Kemiskinan merupakan tingkat ketidakmampuan masyarakat, sehingga tidak bisa memenuhi kebutuhan pokok sehari-hari. Kebutuhan pokok itu di antaranya sandang, pangan, pendidikan, dan kesehatan. Masyarakat yang tergolong miskin, lumrahnya tidak dapat memenuhi kebutuhan dasar. Misalnya, terkait kebutuhan sandang, tak jarang masyarakat miskin membangun sendiri rumah mereka secara seadanya. Bahkan, banyak di antaranya yang membangun rumah di atas tanah orang lain, tanah milik negara, ataupun tempat fasilitas umum.</p>
+          </div>
+          <div class="sample-part highlight-dp" id="sp-dp">
+            <span class="sample-badge" style="background:#D97706;color:#fff;">Deretan Penjelas</span>
+            <p>Kemiskinan dapat disebabkan oleh beberapa hal. Mulai dari kelangkaan alat pemenuh kebutuhan dasar, sulitnya akses terhadap pendidikan, hingga sulitnya mendapatkan pekerjaan. Kemiskinan dapat menjadi faktor kesenjangan sosial dalam suatu negara. Struktur sosial dan perilaku menjadi faktor terbesar terjadinya masalah kemiskinan. Selain itu, perilaku konsumtif, gengsi, pengeluaran uang tidak sesuai dengan pemasukan semakin menambah faktor kemiskinan. Dalam struktur sosial, kemiskinan mengarah pada faktor kurangnya pendidikan. Masyarakat miskin cenderung tidak menganggap bahwa pendidikan itu penting, sehingga mereka pun tidak memiliki kemampuan yang mumpuni untuk bersaing di dunia pekerjaan.</p>
+            <p style="margin-top:8px;">Oleh karena itu, pemerintah juga telah membuat program untuk meretas kemiskinan. Contohnya menaikkan upah minimum kerja, memperluas lapangan pekerjaan, pendidikan gratis, tempat tinggal dengan harga terjangkau. Namun, hal ini harus didukung dengan perilaku masyarakat yang tidak menghamburkan uang, menghindari gengsi, menabung, dan membantu orang di sekitarnya. Kerjasama masyarakat dan pemerintah sangat menentukan demi mengatasi kemiskinan.</p>
+          </div>
+          <div class="sample-part highlight-in" id="sp-in">
+            <span class="sample-badge" style="background:#059669;color:#fff;">Interpretasi</span>
+            <p>Kemiskinan pada hakikatnya dapat dihindari dengan melakukan hal-hal yang tidak dapat menimbulkan kerugian, misalnya tidak hidup dengan berfoya-foya, mengutamakan pendidikan, dan mengetahui prioritas. Program pemerintah untuk meretas kemiskinan akan berjalan baik jika masyarakat mau ikut berpartisipasi, karena tanpa dukungan dari masyarakat, program pemerintah hanya akan menjadi wacana saja.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="materi-footer-nav">
+        <button class="btn btn-secondary btn-sm" id="prevMateriBtn" onclick="stepMateri(-1)">← Sebelumnya</button>
+        <span id="materiCounter" style="font-size:0.84rem;font-weight:700;color:var(--text-muted);">Bagian 1 / 6</span>
+        <button class="btn btn-primary btn-sm" id="nextMateriBtn" onclick="stepMateri(1)">Berikutnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 7: AKTIVITAS INTERAKTIF -->
+  <section id="page-aktivitas" class="page">
+    <div class="page-topbar">
+      <div class="page-title-group">
+        <h2>🎮 Aktivitas Interaktif</h2>
+        <p>Selesaikan ketiga tantangan berikut untuk mengasah pemahamanmu!</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="goPage('menu')">← Menu Utama</button>
+    </div>
+
+    <div class="act-tabs">
+      <button class="tab-btn active" onclick="switchAct(0, this)">🔗 1. Cocokkan Pasangan</button>
+      <button class="tab-btn" onclick="switchAct(1, this)">🔢 2. Urutkan Langkah</button>
+      <button class="tab-btn" onclick="switchAct(2, this)">✅ 3. Benar atau Salah</button>
+    </div>
+
+    <!-- Activity 1: Matching -->
+    <div class="card act-panel active" id="act-0">
+      <h3>🔗 Cocokkan Istilah dengan Pengertiannya</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);">Klik satu kartu di kolom kiri, lalu klik pasangannya di kolom kanan.</p>
+      <div class="match-grid">
+        <div id="matchLeft"></div>
+        <div id="matchRight"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+        <span id="matchStatus" style="font-size:0.88rem;font-weight:700;color:var(--primary);">Pasangan benar: 0 / 5</span>
+        <button class="btn btn-secondary btn-sm" onclick="initMatching()">🔄 Ulangi</button>
+      </div>
+    </div>
+
+    <!-- Activity 2: Ordering -->
+    <div class="card act-panel" id="act-1">
+      <h3>🔢 Urutkan Langkah Menyusun Teks Eksplanasi</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);">Gunakan tombol <strong>▲</strong> dan <strong>▼</strong> untuk menyusun urutan langkah dari 1 sampai 6 dengan benar.</p>
+      <div class="order-list" id="orderList"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center;">
+        <button class="btn btn-primary btn-sm" onclick="checkOrder()">✔️ Periksa Urutan</button>
+        <button class="btn btn-secondary btn-sm" onclick="initOrder()">🔄 Acak Ulang</button>
+        <span id="orderFeedback" style="font-size:0.88rem;font-weight:700;"></span>
+      </div>
+    </div>
+
+    <!-- Activity 3: True / False -->
+    <div class="card act-panel" id="act-2">
+      <h3>✅ Benar atau Salah</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">Tentukan apakah pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong> berdasarkan materi.</p>
+      <div id="tfContainer"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 8: KUIS / EVALUASI -->
+  <section id="page-kuis" class="page">
+    <div class="page-topbar">
+      <div class="page-title-group">
+        <h2>🏆 Kuis Evaluasi</h2>
+        <p>Jawab 10 soal pilihan ganda berikut untuk mengukur pemahamanmu.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="goPage('menu')">← Menu Utama</button>
+    </div>
+
+    <!-- Pre-quiz Name Entry -->
+    <div class="card" id="quizIntro">
+      <h3 style="margin-bottom:8px;">Siap Mengerjakan Evaluasi?</h3>
+      <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:16px;">Masukkan namamu terlebih dahulu agar tercantum pada laporan hasil evaluasi PDF.</p>
+      <div style="max-width:380px;margin-bottom:16px;">
+        <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Nama Lengkap Peserta Didik</label>
+        <input type="text" id="studentNameInput" class="text-input" placeholder="Contoh: Raka Pratama" />
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">▶️ Mulai Kuis (10 Soal)</button>
+    </div>
+
+    <!-- Active Quiz Card -->
+    <div class="card" id="quizBox" style="display:none;">
+      <div class="quiz-header">
+        <span id="quizCounter">Soal 1 dari 10</span>
+        <span id="quizLiveScore">Skor sementara: 0</span>
+      </div>
+      <div class="quiz-progress-track">
+        <div class="quiz-progress-fill" id="quizProgressFill"></div>
+      </div>
+      <div class="quiz-question" id="quizQuestionText"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary btn-sm" id="quizNextBtn" onclick="nextQuestion()" style="display:none;">Soal Berikutnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 9: HASIL EVALUASI -->
+  <section id="page-result" class="page">
+    <div class="page-topbar no-print">
+      <div class="page-title-group">
+        <h2>📊 Hasil Evaluasi</h2>
+        <p>Rekap nilai dan pembahasan lengkap kuis Teks Eksplanasi.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="goPage('menu')">← Menu Utama</button>
+    </div>
+
+    <div class="card">
+      <div class="result-hero">
+        <div style="font-size:0.82rem;font-weight:800;color:var(--primary-dark);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Laporan Hasil Belajar • EksplanaEdu</div>
+        <h2 id="resStudentName" style="margin-bottom:14px;">Peserta Didik</h2>
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <span class="val" id="resScore">0</span>
+            <span class="lbl">NILAI AKHIR</span>
+          </div>
+        </div>
+        <p id="resFeedbackMsg" style="font-weight:700;font-size:1rem;color:var(--text);"></p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="num" style="color:var(--success);" id="resCorrect">0</div>
+          <div class="lbl">Benar</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color:var(--danger);" id="resWrong">0</div>
+          <div class="lbl">Salah</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color:var(--primary);" id="resPct">0%</div>
+          <div class="lbl">Pencapaian</div>
+        </div>
+      </div>
+
+      <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:24px;">
+        <button class="btn btn-primary" onclick="restartQuiz()">🔄 Ulangi Evaluasi</button>
+        <button class="btn btn-success" onclick="downloadPDF()">📄 Unduh Hasil PDF</button>
+      </div>
+
+      <h3 style="margin-bottom:12px;">📝 Pembahasan Setiap Soal</h3>
+      <div id="resReviewList"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 10: PROFIL PENGEMBANG -->
+  <section id="page-profil" class="page">
+    <div class="page-topbar">
+      <div class="page-title-group">
+        <h2>👤 Profil Pengembang</h2>
+        <p>Informasi media pembelajaran digital EksplanaEdu.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="goPage('menu')">← Menu Utama</button>
+    </div>
+    <div class="card" style="text-align:center;max-width:560px;margin:0 auto;">
+      <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:2.4rem;display:grid;place-items:center;margin:0 auto 14px;box-shadow:var(--shadow-md);">🎓</div>
+      <h3>Tim Pengembang EksplanaEdu</h3>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">Media Pembelajaran Interaktif Bahasa Indonesia SMA</p>
+      <div style="text-align:left;background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:16px;font-size:0.9rem;">
+        <p style="margin-bottom:6px;"><strong>Topik Materi:</strong> Teks Eksplanasi</p>
+        <p style="margin-bottom:6px;"><strong>Sumber Materi:</strong> Materi Teks Eksplanasi_K3.docx</p>
+        <p style="margin-bottom:6px;"><strong>Sasaran:</strong> Peserta Didik Sekolah Menengah Atas (SMA)</p>
+        <p><strong>Teknologi:</strong> HTML5, CSS3, Vanilla JavaScript &amp; Web Audio API (Offline Ready)</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- AUDIO SETTINGS MODAL -->
+<div class="modal-backdrop" id="audioModal" onclick="if(event.target===this) closeAudioModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>🎧 Pengaturan Audio</h3>
+      <button class="icon-btn" style="width:34px;height:34px;" onclick="closeAudioModal()">✕</button>
+    </div>
+    <div class="setting-row">
+      <div>
+        <strong>Musik Latar (BGM)</strong>
+        <div style="font-size:0.8rem;color:var(--text-muted);">Instrumental santai &amp; berulang</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="bgmToggle" onchange="setBgmEnabled(this.checked)" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+        <span>Volume Musik Latar</span>
+        <span id="bgmVolLabel">35%</span>
+      </div>
+      <input type="range" id="bgmVolume" min="0" max="100" value="35" oninput="setBgmVolume(this.value)" />
+    </div>
+    <div class="setting-row">
+      <div>
+        <strong>Efek Suara (SFX)</strong>
+        <div style="font-size:0.8rem;color:var(--text-muted);">Suara klik, benar, salah &amp; selesai</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="sfxToggle" checked onchange="setSfxEnabled(this.checked)" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:16px;" onclick="closeAudioModal()">Selesai</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   WEB AUDIO API ENGINE (SFX + GENTLE LOOPING BGM)
+   No external URLs needed — 100% offline & browser-safe!
+========================================================= */
+let audioCtx = null;
+let sfxEnabled = true;
+let bgmEnabled = false;
+let bgmVolume = 0.35;
+let bgmTimer = null;
+let bgmStep = 0;
+
+function ensureAudioCtx() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+}
+
+function playTone(freq, duration = 0.12, type = 'sine', vol = 0.14, delay = 0) {
+  if (!sfxEnabled) return;
+  ensureAudioCtx();
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+
+function playSfx(kind) {
+  if (!sfxEnabled) return;
+  switch (kind) {
+    case 'click': playTone(520, 0.07, 'sine', 0.08); break;
+    case 'menu': playTone(440, 0.08, 'triangle', 0.09); playTone(660, 0.1, 'triangle', 0.08, 0.05); break;
+    case 'correct':
+      playTone(523.25, 0.12, 'sine', 0.12, 0);
+      playTone(659.25, 0.12, 'sine', 0.12, 0.08);
+      playTone(783.99, 0.22, 'sine', 0.13, 0.16);
+      break;
+    case 'wrong':
+      playTone(260, 0.14, 'sawtooth', 0.06, 0);
+      playTone(200, 0.22, 'sawtooth', 0.06, 0.11);
+      break;
+    case 'complete':
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.12, i * 0.1));
+      break;
+  }
+}
+
+// Gentle pentatonic study BGM sequencer
+const bgmMelody = [
+  261.63, 329.63, 392.00, 523.25,
+  440.00, 392.00, 329.63, 293.66,
+  261.63, 329.63, 392.00, 440.00,
+  392.00, 329.63, 293.66, 261.63
+];
+function startBgmLoop() {
+  if (bgmTimer) return;
+  ensureAudioCtx();
+  bgmTimer = setInterval(() => {
+    if (!bgmEnabled || !audioCtx || audioCtx.state !== 'running') return;
+    const freq = bgmMelody[bgmStep % bgmMelody.length];
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    const v = Math.max(0.001, bgmVolume * 0.08);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(v, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.75);
+    bgmStep++;
+  }, 620);
+}
+
+function setBgmEnabled(val) {
+  bgmEnabled = val;
+  document.getElementById('bgmToggle').checked = val;
+  document.getElementById('bgmQuickBtn').classList.toggle('active', val);
+  document.getElementById('bgmQuickBtn').textContent = val ? '🎵' : '🔇';
+  if (val) {
+    ensureAudioCtx();
+    startBgmLoop();
+    showToast('Musik latar diaktifkan 🎵');
+  } else {
+    showToast('Musik latar dimatikan');
+  }
+}
+function toggleBgmQuick() {
+  ensureAudioCtx();
+  setBgmEnabled(!bgmEnabled);
+  playSfx('click');
+}
+function setBgmVolume(val) {
+  bgmVolume = val / 100;
+  document.getElementById('bgmVolLabel').textContent = val + '%';
+}
+function setSfxEnabled(val) {
+  sfxEnabled = val;
+  if (val) playSfx('click');
+}
+function openAudioModal() {
+  playSfx('click');
+  document.getElementById('audioModal').classList.add('open');
+}
+function closeAudioModal() {
+  playSfx('click');
+  document.getElementById('audioModal').classList.remove('open');
+}
+
+/* =========================================================
+   STATE & LOCALSTORAGE PROGRESS
+========================================================= */
+let progress = {
+  petunjuk: false,
+  tujuan: false,
+  peta: false,
+  materiVisited: [false, false, false, false, false, false],
+  actMatch: false,
+  actOrder: false,
+  actTF: false,
+  quizDone: false,
+  lastScore: null
+};
+
+try {
+  const saved = localStorage.getItem('eksplanaedu_progress_v1');
+  if (saved) progress = Object.assign(progress, JSON.parse(saved));
+} catch (e) {}
+
+function saveProgress() {
+  try { localStorage.setItem('eksplanaedu_progress_v1', JSON.stringify(progress)); } catch (e) {}
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  let done = 0;
+  const total = 6; // petunjuk, tujuan, peta, materi(all), aktivitas(any 1+), kuis
+  if (progress.petunjuk) done++;
+  if (progress.tujuan) done++;
+  if (progress.peta) done++;
+  const materiCount = progress.materiVisited.filter(Boolean).length;
+  if (materiCount === 6) done++;
+  if (progress.actMatch || progress.actOrder || progress.actTF) done++;
+  if (progress.quizDone) done++;
+
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('headerProgressText').textContent = pct + '% Selesai';
+  document.getElementById('headerProgressFill').style.width = pct + '%';
+  document.getElementById('menuProgressPct').textContent = pct + '%';
+  document.getElementById('menuProgressFill').style.width = pct + '%';
+
+  const setSt = (id, isDone, textDone, textTodo) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = isDone ? '✓ ' + textDone : '● ' + textTodo;
+    el.classList.toggle('done', isDone);
+  };
+  setSt('status-petunjuk', progress.petunjuk, 'Sudah dibaca', 'Belum dibuka');
+  setSt('status-tujuan', progress.tujuan, 'Sudah dibaca', 'Belum dibuka');
+  setSt('status-peta', progress.peta, 'Sudah dilihat', 'Belum dibuka');
+  setSt('status-materi', materiCount === 6, '6/6 Selesai', `${materiCount}/6 Dibaca`);
+  const actCount = [progress.actMatch, progress.actOrder, progress.actTF].filter(Boolean).length;
+  setSt('status-aktivitas', actCount === 3, '3/3 Selesai', `${actCount}/3 Selesai`);
+  setSt('status-kuis', progress.quizDone, progress.lastScore !== null ? `Nilai: ${progress.lastScore}` : 'Selesai', 'Belum dikerjakan');
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+function startLearning() {
+  ensureAudioCtx();
+  setBgmEnabled(true);
+  playSfx('menu');
+  goPage('menu');
+}
+
+function goPage(name) {
+  playSfx('menu');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + name);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (name === 'petunjuk') progress.petunjuk = true;
+  if (name === 'tujuan') progress.tujuan = true;
+  if (name === 'peta') progress.peta = true;
+  if (name === 'materi') {
+    progress.materiVisited[currentMateri] = true;
+    updateMateriNav();
+  }
+  saveProgress();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* =========================================================
+   MATERI INTERACTIVE LOGIC
+========================================================= */
+let currentMateri = 0;
+function showMateriSlide(idx) {
+  playSfx('click');
+  currentMateri = idx;
+  progress.materiVisited[idx] = true;
+  document.querySelectorAll('.materi-slide').forEach((s, i) => s.classList.toggle('active', i === idx));
+  updateMateriNav();
+  saveProgress();
+}
+function jumpToMateri(idx) {
+  currentMateri = idx;
+  goPage('materi');
+  showMateriSlide(idx);
+}
+function stepMateri(delta) {
+  const next = currentMateri + delta;
+  if (next < 0) return;
+  if (next >= 6) {
+    goPage('aktivitas');
+    return;
+  }
+  showMateriSlide(next);
+}
+function updateMateriNav() {
+  document.querySelectorAll('#materiStepNav .step-pill').forEach((btn, i) => {
+    btn.classList.toggle('active', i === currentMateri);
+    btn.classList.toggle('visited', progress.materiVisited[i] && i !== currentMateri);
+  });
+  document.getElementById('prevMateriBtn').disabled = currentMateri === 0;
+  document.getElementById('nextMateriBtn').textContent = currentMateri === 5 ? 'Lanjut Aktivitas →' : 'Berikutnya →';
+  document.getElementById('materiCounter').textContent = `Bagian ${currentMateri + 1} / 6`;
+}
+
+function flipCard(el) {
+  playSfx('click');
+  el.classList.toggle('flipped');
+}
+
+function toggleAccordion(btn) {
+  playSfx('click');
+  btn.parentElement.classList.toggle('open');
+}
+
+function highlightSample(part, btn) {
+  playSfx('click');
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const pu = document.getElementById('sp-pu');
+  const dp = document.getElementById('sp-dp');
+  const inEl = document.getElementById('sp-in');
+  pu.className = 'sample-part' + (part === 'all' || part === 'pu' ? ' highlight-pu' : '');
+  dp.className = 'sample-part' + (part === 'all' || part === 'dp' ? ' highlight-dp' : '');
+  inEl.className = 'sample-part' + (part === 'all' || part === 'in' ? ' highlight-in' : '');
+  pu.style.opacity = (part === 'all' || part === 'pu') ? '1' : '0.4';
+  dp.style.opacity = (part === 'all' || part === 'dp') ? '1' : '0.4';
+  inEl.style.opacity = (part === 'all' || part === 'in') ? '1' : '0.4';
+}
+
+/* =========================================================
+   AKTIVITAS INTERAKTIF
+========================================================= */
+function switchAct(idx, btn) {
+  playSfx('click');
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.act-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+// 1. Matching
+const matchPairs = [
+  { id: 1, term: 'Pernyataan Umum', def: 'Gambaran awal / pengertian umum fenomena' },
+  { id: 2, term: 'Deretan Penjelas', def: 'Uraian tahapan sebab hingga akibat' },
+  { id: 3, term: 'Interpretasi', def: 'Simpulan atau ulasan akhir fenomena' },
+  { id: 4, term: 'Konjungsi Kausalitas', def: 'Penghubung sebab-akibat (karena, sehingga)' },
+  { id: 5, term: 'Konjungsi Kronologis', def: 'Penghubung urutan (kemudian, akhirnya)' }
+];
+let selLeft = null, matchedCount = 0;
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function initMatching() {
+  selLeft = null; matchedCount = 0;
+  document.getElementById('matchStatus').textContent = 'Pasangan benar: 0 / 5';
+  const left = document.getElementById('matchLeft');
+  const right = document.getElementById('matchRight');
+  left.innerHTML = ''; right.innerHTML = '';
+  shuffle(matchPairs).forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'match-item';
+    d.textContent = p.term;
+    d.dataset.id = p.id;
+    d.onclick = () => {
+      if (d.classList.contains('matched')) return;
+      playSfx('click');
+      left.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected'));
+      d.classList.add('selected');
+      selLeft = d;
+    };
+    left.appendChild(d);
+  });
+  shuffle(matchPairs).forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'match-item';
+    d.textContent = p.def;
+    d.dataset.id = p.id;
+    d.onclick = () => {
+      if (d.classList.contains('matched') || !selLeft) return;
+      if (selLeft.dataset.id === d.dataset.id) {
+        playSfx('correct');
+        selLeft.classList.remove('selected');
+        selLeft.classList.add('matched');
+        d.classList.add('matched');
+        selLeft = null;
+        matchedCount++;
+        document.getElementById('matchStatus').textContent = `Pasangan benar: ${matchedCount} / 5`;
+        if (matchedCount === 5) {
+          progress.actMatch = true;
+          saveProgress();
+          playSfx('complete');
+          showToast('Hebat! Semua pasangan cocok! 🎉');
+        }
+      } else {
+        playSfx('wrong');
+        d.classList.add('wrong');
+        setTimeout(() => d.classList.remove('wrong'), 400);
+      }
+    };
+    right.appendChild(d);
+  });
+}
+
+// 2. Ordering
+const correctSteps = [
+  'Menentukan Topik atau Fenomena',
+  'Mengumpulkan Informasi',
+  'Mengidentifikasi Penyebab dan Proses Terjadinya Fenomena',
+  'Menyusun Kerangka Teks',
+  'Mengembangkan Kerangka Menjadi Teks',
+  'Memeriksa dan Memperbaiki Teks'
+];
+let currentOrder = [];
+function initOrder() {
+  currentOrder = shuffle(correctSteps);
+  document.getElementById('orderFeedback').textContent = '';
+  renderOrder();
+}
+function renderOrder() {
+  const list = document.getElementById('orderList');
+  list.innerHTML = '';
+  currentOrder.forEach((step, idx) => {
+    const row = document.createElement('div');
+    row.className = 'order-row';
+    row.innerHTML = `<span><strong>${idx + 1}.</strong> ${step}</span>
+      <div class="order-controls">
+        <button class="order-btn" onclick="moveOrder(${idx},-1)" ${idx===0?'disabled':''}>▲</button>
+        <button class="order-btn" onclick="moveOrder(${idx},1)" ${idx===currentOrder.length-1?'disabled':''}>▼</button>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+function moveOrder(idx, dir) {
+  playSfx('click');
+  const target = idx + dir;
+  if (target < 0 || target >= currentOrder.length) return;
+  [currentOrder[idx], currentOrder[target]] = [currentOrder[target], currentOrder[idx]];
+  renderOrder();
+}
+function checkOrder() {
+  const ok = currentOrder.every((v, i) => v === correctSteps[i]);
+  const fb = document.getElementById('orderFeedback');
+  if (ok) {
+    fb.style.color = 'var(--success)';
+    fb.textContent = '🎉 Urutan tepat sekali! Mantap!';
+    progress.actOrder = true;
+    saveProgress();
+    playSfx('complete');
+  } else {
+    fb.style.color = 'var(--danger)';
+    fb.textContent = 'Belum tepat, coba periksa kembali urutannya ya.';
+    playSfx('wrong');
+  }
+}
+
+// 3. True / False
+const tfItems = [
+  { q: 'Teks eksplanasi mengutamakan pendapat pribadi penulis dibandingkan fakta.', ans: false, exp: 'Salah! Teks eksplanasi bersifat objektif dan faktual, tidak mengutamakan pendapat pribadi.' },
+  { q: 'Kata "evaporasi", "infiltrasi", dan "sedimentasi" merupakan contoh istilah ilmiah.', ans: true, exp: 'Benar! Ketiga kata tersebut adalah kosakata khusus yang berkaitan dengan fenomena alam.' },
+  { q: 'Bagian akhir teks eksplanasi yang berisi simpulan atau ulasan disebut interpretasi.', ans: true, exp: 'Benar! Interpretasi adalah bagian penutup yang memuat simpulan atau ulasan fenomena.' }
+];
+let tfAnswered = 0;
+function initTF() {
+  tfAnswered = 0;
+  const c = document.getElementById('tfContainer');
+  c.innerHTML = '';
+  tfItems.forEach((it, idx) => {
+    const div = document.createElement('div');
+    div.className = 'tf-card';
+    div.innerHTML = `<p style="font-weight:700;font-size:0.94rem;">${idx + 1}. ${it.q}</p>
+      <div class="tf-actions">
+        <button class="btn btn-secondary btn-sm" onclick="answerTF(${idx}, true, this)">👍 Benar</button>
+        <button class="btn btn-secondary btn-sm" onclick="answerTF(${idx}, false, this)">👎 Salah</button>
+      </div>
+      <div class="tf-feedback" id="tffb-${idx}"></div>`;
+    c.appendChild(div);
+  });
+}
+function answerTF(idx, val, btn) {
+  const it = tfItems[idx];
+  const fb = document.getElementById('tffb-' + idx);
+  const parent = btn.parentElement;
+  if (parent.dataset.done) return;
+  parent.dataset.done = '1';
+  parent.querySelectorAll('button').forEach(b => b.disabled = true);
+  if (val === it.ans) {
+    playSfx('correct');
+    fb.className = 'tf-feedback show ok';
+    fb.textContent = '✓ ' + it.exp;
+  } else {
+    playSfx('wrong');
+    fb.className = 'tf-feedback show no';
+    fb.textContent = '✕ ' + it.exp;
+  }
+  tfAnswered++;
+  if (tfAnswered === tfItems.length) {
+    progress.actTF = true;
+    saveProgress();
+    playSfx('complete');
+    showToast('Semua pernyataan Benar/Salah selesai! ✨');
+  }
+}
+
+/* =========================================================
+   KUIS 10 SOAL PILIHAN GANDA
+========================================================= */
+const quizData = [
+  {
+    q: 'Teks yang berisi uraian mengenai proses terjadinya suatu fenomena atau peristiwa beserta faktor-faktor yang memengaruhinya disebut...',
+    opts: ['Teks prosedur', 'Teks eksplanasi', 'Teks deskripsi', 'Teks narasi'],
+    ans: 1,
+    exp: 'Teks eksplanasi secara khusus menguraikan proses terjadinya suatu fenomena (alam, sosial, budaya, atau ilmu pengetahuan) dan faktor yang memengaruhinya.'
+  },
+  {
+    q: 'Berikut ini yang termasuk tujuan teks eksplanasi adalah...',
+    opts: ['Menghibur pembaca dengan cerita fiksi', 'Membujuk pembaca membeli suatu produk', 'Memperjelas hubungan sebab-akibat dalam suatu fenomena', 'Menceritakan pengalaman pribadi penulis'],
+    ans: 2,
+    exp: 'Salah satu tujuan teks eksplanasi adalah memperjelas hubungan sebab-akibat yang terdapat dalam suatu fenomena.'
+  },
+  {
+    q: 'Ciri teks eksplanasi yang berarti menyajikan penjelasan berdasarkan fakta tanpa mengutamakan pendapat pribadi penulis adalah...',
+    opts: ['Informatif', 'Objektif', 'Kausalitas', 'Sistematis'],
+    ans: 1,
+    exp: 'Bersifat objektif artinya menyampaikan penjelasan berdasarkan fakta tanpa mengutamakan pendapat pribadi penulis.'
+  },
+  {
+    q: 'Urutan struktur teks eksplanasi yang tepat adalah...',
+    opts: ['Pernyataan umum – Deretan penjelas – Interpretasi', 'Orientasi – Komplikasi – Resolusi', 'Tesis – Argumentasi – Penegasan ulang', 'Judul – Alat dan bahan – Langkah-langkah'],
+    ans: 0,
+    exp: 'Struktur teks eksplanasi tersusun dari pernyataan umum, deretan penjelas, dan interpretasi.'
+  },
+  {
+    q: 'Bagian teks eksplanasi yang menguraikan tahapan terjadinya fenomena, mulai dari faktor penyebab hingga akibat secara berurutan, disebut...',
+    opts: ['Pernyataan umum', 'Deretan penjelas', 'Interpretasi', 'Simpulan'],
+    ans: 1,
+    exp: 'Deretan penjelas merupakan bagian isi yang menguraikan tahapan proses dan hubungan sebab-akibat fenomena.'
+  },
+  {
+    q: 'Manakah yang termasuk contoh konjungsi kausalitas dalam teks eksplanasi?',
+    opts: ['Kemudian, selanjutnya, akhirnya', 'Dan, atau, tetapi', 'Karena, sebab, sehingga, akibatnya', 'Meskipun, walaupun, kendati'],
+    ans: 2,
+    exp: 'Konjungsi kausalitas menyatakan hubungan sebab-akibat, seperti karena, sebab, sehingga, dan akibatnya.'
+  },
+  {
+    q: 'Kalimat “Wilayah permukiman terdampak banjir akibat tingginya curah hujan.” merupakan contoh kaidah kebahasaan berupa...',
+    opts: ['Kalimat aktif', 'Kalimat perintah', 'Kalimat pasif', 'Kalimat tanya'],
+    ans: 2,
+    exp: 'Subjek “wilayah permukiman” dikenai tindakan “terdampak”, sehingga merupakan kalimat pasif.'
+  },
+  {
+    q: 'Kata “merupakan” dan “memiliki” dalam kaidah kebahasaan teks eksplanasi termasuk contoh...',
+    opts: ['Kata kerja relasional', 'Konjungsi kronologis', 'Istilah ilmiah', 'Partisipan nonmanusia'],
+    ans: 0,
+    exp: 'Kata kerja relasional menunjukkan hubungan atau keadaan, seperti merupakan dan memiliki.'
+  },
+  {
+    q: 'Langkah pertama yang harus dilakukan sebelum menyusun teks eksplanasi adalah...',
+    opts: ['Memeriksa dan memperbaiki teks', 'Menyusun kerangka teks', 'Menentukan topik atau fenomena', 'Mengembangkan kerangka menjadi teks'],
+    ans: 2,
+    exp: 'Langkah pertama menyusun teks eksplanasi adalah menentukan topik atau fenomena yang akan dibahas.'
+  },
+  {
+    q: 'Pada contoh teks eksplanasi “Masalah Kemiskinan”, kalimat “Program pemerintah untuk meretas kemiskinan akan berjalan baik jika masyarakat mau ikut berpartisipasi...” terletak pada bagian...',
+    opts: ['Pernyataan umum', 'Deretan penjelas', 'Interpretasi', 'Orientasi'],
+    ans: 2,
+    exp: 'Kalimat tersebut memuat simpulan/ulasan akhir mengenai fenomena kemiskinan, sehingga termasuk bagian interpretasi.'
+  }
+];
+
+let qIdx = 0, qScore = 0, qAnswers = [], studentName = 'Peserta Didik';
+
+function startQuiz() {
+  ensureAudioCtx();
+  playSfx('menu');
+  const inp = document.getElementById('studentNameInput').value.trim();
+  studentName = inp || 'Peserta Didik';
+  qIdx = 0; qScore = 0; qAnswers = [];
+  document.getElementById('quizIntro').style.display = 'none';
+  document.getElementById('quizBox').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = quizData[qIdx];
+  document.getElementById('quizCounter').textContent = `Soal ${qIdx + 1} dari ${quizData.length}`;
+  document.getElementById('quizLiveScore').textContent = `Skor sementara: ${qScore}`;
+  document.getElementById('quizProgressFill').style.width = `${((qIdx + 1) / quizData.length) * 100}%`;
+  document.getElementById('quizQuestionText').textContent = item.q;
+  const optBox = document.getElementById('quizOptions');
+  optBox.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  item.opts.forEach((optText, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${optText}</span>`;
+    btn.onclick = () => selectOption(i, btn);
+    optBox.appendChild(btn);
+  });
+  const fb = document.getElementById('quizFeedback');
+  fb.className = 'quiz-feedback';
+  fb.textContent = '';
+  document.getElementById('quizNextBtn').style.display = 'none';
+}
+
+function selectOption(chosenIdx, btn) {
+  const item = quizData[qIdx];
+  const allBtns = document.querySelectorAll('#quizOptions .quiz-opt');
+  allBtns.forEach(b => b.disabled = true);
+  const isCorrect = chosenIdx === item.ans;
+  qAnswers.push({ chosen: chosenIdx, correct: isCorrect });
+  const fb = document.getElementById('quizFeedback');
+
+  if (isCorrect) {
+    qScore += 10;
+    btn.classList.add('correct');
+    playSfx('correct');
+    fb.className = 'quiz-feedback show ok';
+    fb.innerHTML = `<strong>✓ Benar!</strong> ${item.exp}`;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[item.ans].classList.add('correct');
+    playSfx('wrong');
+    fb.className = 'quiz-feedback show no';
+    fb.innerHTML = `<strong>✕ Belum tepat.</strong> ${item.exp}`;
+  }
+  document.getElementById('quizLiveScore').textContent = `Skor sementara: ${qScore}`;
+  const nextBtn = document.getElementById('quizNextBtn');
+  nextBtn.style.display = 'inline-flex';
+  nextBtn.textContent = qIdx === quizData.length - 1 ? 'Lihat Hasil Evaluasi →' : 'Soal Berikutnya →';
+}
+
+function nextQuestion() {
+  playSfx('click');
+  if (qIdx < quizData.length - 1) {
+    qIdx++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  playSfx('complete');
+  launchConfetti();
+  const correctCount = qAnswers.filter(a => a.correct).length;
+  const wrongCount = quizData.length - correctCount;
+  const pct = Math.round((correctCount / quizData.length) * 100);
+
+  progress.quizDone = true;
+  progress.lastScore = qScore;
+  saveProgress();
+
+  document.getElementById('resStudentName').textContent = studentName;
+  document.getElementById('resScore').textContent = qScore;
+  document.getElementById('resCorrect').textContent = correctCount;
+  document.getElementById('resWrong').textContent = wrongCount;
+  document.getElementById('resPct').textContent = pct + '%';
+
+  const deg = Math.round((pct / 100) * 360);
+  const ringColor = pct >= 80 ? 'var(--success)' : pct >= 60 ? 'var(--accent)' : 'var(--danger)';
+  document.getElementById('scoreRing').style.background = `conic-gradient(${ringColor} ${deg}deg, #E2E8F0 0deg)`;
+
+  let msg = '';
+  if (pct >= 80) msg = '🌟 Luar biasa! Kamu sudah sangat memahami materi Teks Eksplanasi.';
+  else if (pct >= 60) msg = '👍 Bagus! Pemahamanmu sudah cukup baik, sedikit lagi sempurna.';
+  else msg = '💪 Jangan menyerah! Yuk baca kembali materinya dan coba kuis lagi.';
+  document.getElementById('resFeedbackMsg').textContent = msg;
+
+  const list = document.getElementById('resReviewList');
+  list.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  quizData.forEach((it, i) => {
+    const ans = qAnswers[i];
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (ans.correct ? 'ok' : 'no');
+    div.innerHTML = `<div style="font-weight:700;margin-bottom:4px;">${i + 1}. ${it.q}</div>
+      <div style="font-size:0.84rem;">
+        Jawabanmu: <strong>${letters[ans.chosen]}. ${it.opts[ans.chosen]}</strong>
+        ${ans.correct ? '<span style="color:var(--success);font-weight:800;"> (Benar)</span>' : `<span style="color:var(--danger);font-weight:800;"> (Salah • Benar: ${letters[it.ans]}. ${it.opts[it.ans]})</span>`}
+      </div>
+      <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Pembahasan: ${it.exp}</div>`;
+    list.appendChild(div);
+  });
+
+  goPage('result');
+}
+
+function restartQuiz() {
+  playSfx('click');
+  document.getElementById('quizIntro').style.display = 'block';
+  document.getElementById('quizBox').style.display = 'none';
+  goPage('kuis');
+}
+
+function downloadPDF() {
+  playSfx('click');
+  showToast('Membuka dialog cetak / Simpan sebagai PDF...');
+  setTimeout(() => window.print(), 250);
+}
+
+/* =========================================================
+   LIGHTWEIGHT CONFETTI ANIMATION
+========================================================= */
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#4F46E5', '#0EA5E9', '#10B981', '#F59E0B', '#EC4899'];
+  const pieces = Array.from({ length: 70 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 140,
+    r: 5 + Math.random() * 6,
+    vy: 2.5 + Math.random() * 3.5,
+    vx: (Math.random() - 0.5) * 2.5,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+    });
+    frame++;
+    if (frame < 130) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// Init
+updateProgressUI();
+initMatching();
+initOrder();
+initTF();
+</script>
+</body>
+</html>
